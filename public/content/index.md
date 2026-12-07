@@ -1,8 +1,4 @@
-<!--
-title: <NoScript/>
-layout: base
-description: A Javascript disabled website
--->
+<!--{"title": "<NoScript/>", "layout": "base.html", "description": "A Javascript disabled website"}-->
 # Welcome to &lt;NoScript/&gt;
 ---
 This is a website that can only be viewed when Javascript is turned **off**.  

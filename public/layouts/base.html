@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{.title}}</title>
-  <meta name="description" content="{{ .description }}" />
-  {{template "includes/styling/base" .}}
-  <noscript>{{template "includes/styling/noscript" .}}</noscript>
+  <title>{{ index .Metadata "title" }}</title>
+  <meta name="description" content="{{ index .Metadata "description" }}" />
+  {{template "includes/styling/base.html" .}}
+  <noscript>{{template "includes/styling/noscript.html" .}}</noscript>
   {{block "head" .}}{{end}}
 </head>
 <body>
@@ -15,7 +15,7 @@
     </main>
     <noscript>
         <main>
-            {{block "content" .}}Javascript Disabled{{end}}
+            {{template "content" .}}
         </main>
         <footer><span>Site powered by <a href="https://qlycoworks.com/qwc" target="_blank" rel="noopener">qwc</a></span></footer>
     </noscript>

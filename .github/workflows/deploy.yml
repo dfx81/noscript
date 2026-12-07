@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   pages:
-    uses: qlyco/qwc/.github/workflows/deploy.yml@v0.0.1
+    uses: qlyco/qwc/.github/workflows/deploy.yml@v0.0.2
     with:
-      version: v0.0.1
+      version: v0.0.2
       root: public

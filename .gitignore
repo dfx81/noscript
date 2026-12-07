@@ -1,2 +1,3 @@
-_qwcbuild
-.qwccache
+/public/output
+/public/.output.previous
+/public/.output.dropped

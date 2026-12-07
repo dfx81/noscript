@@ -3,7 +3,18 @@
 hr {border: none; height: .125em; width: calc(100% - 4em); background: linear-gradient(to right, transparent, #888, transparent);}
 body {margin: 0; display: grid; place-content: center; min-width: 100vw; min-height: 100vh;}
 main {padding: 2em;}
-main:not(.js-only) {display:flex; min-width: 100vw; min-height: 100vh; flex-direction: column; justify-content:center; align-items:center; background: radial-gradient(#225, #446); color: #ddd;}
+@property --center {syntax: '<color>'; inherits: false; initial-value: #225;}
+@property --edge {syntax: '<color>'; inherits: false; initial-value: #446;}
+@keyframes drift {
+    0% {--center: #225; --edge: #446;}
+    33% {--center: #325; --edge: #546;}
+    66% {--center: #235; --edge: #456;}
+    100% {--center: #225; --edge: #446;}
+}
+main:not(.js-only) {display:flex; min-width: 100vw; min-height: 100vh; flex-direction: column; justify-content:center; align-items:center; background: radial-gradient(var(--center), var(--edge)); color: #ddd; animation: drift 24s ease-in-out infinite;}
+@media (prefers-reduced-motion: reduce) {
+    main:not(.js-only) {animation: none;}
+}
 h1 {font-size: 64pt; margin: 0; font-weight: bold; text-align: center;}
 p {font-size: 18pt; font-weight: 200; line-height: 1.3; text-align: center;}
 strong {color: #A55; font-weight: bold;}
